@@ -59,7 +59,7 @@
       const j = rand(i + 1);
       [deck[i], deck[j]] = [deck[j], deck[i]];
     }
-    return deck.slice(0, n).map((id) => ({ id, rev: rand(4) === 0 })); // ~25% перевёрнутых
+    return deck.slice(0, n).map((id) => ({ id, rev: rand(100) < 45 })); // 45% перевёрнутых
   }
 
   // ── Расклад ──

@@ -1,5 +1,5 @@
 // Сохраняет приложение и все карты на телефоне, чтобы работало без интернета.
-const VERSION = "tarot-v1";
+const VERSION = "tarot-v2";
 const CORE = ["./", "index.html", "style.css", "app.js", "cards.js", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
