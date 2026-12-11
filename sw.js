@@ -1,5 +1,5 @@
 // Сохраняет приложение и все карты на телефоне, чтобы работало без интернета.
-const VERSION = "tarot-v2";
+const VERSION = "tarot-v3";
 const CORE = ["./", "index.html", "style.css", "app.js", "cards.js", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
@@ -11,7 +11,8 @@ for (const s of ["wands", "cups", "swords", "pents"])
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(VERSION).then(async (cache) => {
-      await cache.addAll(CORE);
+      // cache: "reload" — берём свежие файлы с сервера, а не из кэша браузера
+      await cache.addAll(CORE.map((u) => new Request(u, { cache: "reload" })));
       // картинки — по одной, чтобы одна неудача не ломала установку
       await Promise.all(IMAGES.map((u) => cache.add(u).catch(() => {})));
     }).then(() => self.skipWaiting())
@@ -36,7 +37,7 @@ self.addEventListener("fetch", (e) => {
       const cached = await cache.match(req, { ignoreSearch: true });
       if (isImage && cached) return cached; // картинки не меняются
       // остальное: показываем сохранённое сразу, а в фоне подтягиваем обновление
-      const network = fetch(req).then((res) => {
+      const network = fetch(req, { cache: "no-cache" }).then((res) => {
         if (res.ok) cache.put(req, res.clone());
         return res;
       }).catch(() => cached);
