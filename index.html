@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Таро</title>
+<meta name="theme-color" content="#140d24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Таро">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<main id="app">
+  <!-- Гадание -->
+  <section id="view-home" class="view active">
+    <header class="hero">
+      <div class="moon">☾</div>
+      <h1>Таро</h1>
+      <p class="subtitle">Задай вопрос — карты ответят</p>
+    </header>
+
+    <label class="question">
+      <textarea id="question" rows="2" placeholder="Твой вопрос (можно оставить пустым)"></textarea>
+    </label>
+
+    <div class="spreads" id="spreads"></div>
+  </section>
+
+  <!-- Расклад -->
+  <section id="view-reading" class="view">
+    <div class="reading-head">
+      <button class="back-btn" id="btn-back" aria-label="Назад">‹</button>
+      <div>
+        <h2 id="reading-title"></h2>
+        <p id="reading-question" class="muted"></p>
+      </div>
+    </div>
+    <p id="reading-hint" class="hint">Нажимай на карты, чтобы открыть их</p>
+    <div id="table" class="table"></div>
+    <div id="yesno" class="yesno hidden"></div>
+    <div id="interpretations" class="interpretations"></div>
+    <button id="btn-again" class="btn gold hidden">Сделать новый расклад</button>
+  </section>
+
+  <!-- Колода -->
+  <section id="view-deck" class="view">
+    <h2 class="page-title">Все карты</h2>
+    <div class="filters" id="filters">
+      <button data-f="all" class="chip active">Все</button>
+      <button data-f="major" class="chip">Старшие</button>
+      <button data-f="wands" class="chip">Жезлы</button>
+      <button data-f="cups" class="chip">Кубки</button>
+      <button data-f="swords" class="chip">Мечи</button>
+      <button data-f="pents" class="chip">Пентакли</button>
+    </div>
+    <div id="deck-grid" class="deck-grid"></div>
+  </section>
+
+  <!-- История -->
+  <section id="view-history" class="view">
+    <h2 class="page-title">История</h2>
+    <div id="history-list"></div>
+    <button id="btn-clear" class="btn ghost hidden">Очистить историю</button>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="home" class="active"><span>✦</span>Гадание</button>
+  <button data-view="deck"><span>❖</span>Колода</button>
+  <button data-view="history"><span>☽</span>История</button>
+</nav>
+
+<!-- Карточка с описанием -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-body">
+    <button class="close" id="modal-close" aria-label="Закрыть">×</button>
+    <img id="modal-img" alt="">
+    <h3 id="modal-name"></h3>
+    <p id="modal-keys" class="keys"></p>
+    <h4>Прямое положение</h4>
+    <p id="modal-up"></p>
+    <h4>Перевёрнутое положение</h4>
+    <p id="modal-rev"></p>
+  </div>
+</div>
+
+<!-- Перемешивание -->
+<div id="shuffle" class="shuffle hidden" aria-hidden="true">
+  <div class="shuffle-deck">
+    <div class="back-card s1"></div><div class="back-card s2"></div><div class="back-card s3"></div>
+  </div>
+  <p>Карты перемешиваются…</p>
+</div>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
